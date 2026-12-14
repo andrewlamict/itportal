@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mr. Lam's STCC Webpage — HTML &amp; CSS Study Guide</title>
+  <title>Mr. Lam's STCC Webpage — S2 HTML &amp; CSS Study Guide</title>
   <style>
     /* ==================== DESIGN TOKENS & RESET ==================== */
     :root {
@@ -57,16 +57,17 @@
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-    /* ==================== SLIM TOP HEADER (~52px) ==================== */
+    /* ==================== SLIM TOP HEADER WITH TASK SWITCHER ==================== */
     .topbar {
-      height: 54px;
+      min-height: 54px;
       background: var(--bg-card);
       border-bottom: 1px solid var(--border);
-      padding: 0 16px;
+      padding: 6px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
       flex-shrink: 0;
       z-index: 20;
     }
@@ -74,13 +75,13 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
     }
 
     .mr-lam-mini {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       background: var(--primary-soft);
       border: 2px solid #c7d2fe;
@@ -95,55 +96,101 @@
     .mr-lam-mini.mood-passed { border-color: #6ee7b7; background: var(--emerald-soft); transform: scale(1.05); }
     .mr-lam-mini.mood-victory { border-color: #fcd34d; background: var(--amber-soft); transform: scale(1.06); }
 
+    .brand-badge {
+      background: #1e3a8a;
+      color: #facc15;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+
     .brand-title {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text-main);
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .progress-center {
+    /* Task Switcher Dropdown + Inline 1..14 Checkmark Strip */
+    .switcher-center {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .progress-text {
+    .task-select {
+      font-family: inherit;
       font-size: 12px;
       font-weight: 700;
       color: var(--text-main);
-      white-space: nowrap;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 5px 8px;
+      max-width: 235px;
+      cursor: pointer;
+      outline: none;
+    }
+    .task-select:focus { border-color: var(--primary); background: #fff; }
+
+    .pill-strip {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-wrap: wrap;
     }
 
-    .progress-track {
-      width: 130px;
-      height: 6px;
-      background: #e2e8f0;
-      border-radius: 99px;
-      overflow: hidden;
+    .task-pill {
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 5px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: all 0.12s ease;
     }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #4f46e5, #10b981);
-      border-radius: 99px;
-      transition: width 0.35s ease;
+    .task-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .task-pill.done {
+      background: var(--emerald-soft);
+      border-color: #6ee7b7;
+      color: var(--emerald);
+    }
+    .task-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 1px 4px rgba(79, 70, 229, 0.35);
+    }
+    .task-pill.active.done {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #fff;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .btn {
       border: 1px solid transparent;
-      border-radius: 9px;
-      padding: 6px 12px;
+      border-radius: 8px;
+      padding: 6px 11px;
       font-family: inherit;
       font-size: 12px;
       font-weight: 700;
@@ -170,6 +217,13 @@
     }
     .btn-emerald:hover:not(:disabled) { background: #047857; }
 
+    .btn-amber {
+      background: var(--amber-soft);
+      color: #b45309;
+      border-color: #fcd34d;
+    }
+    .btn-amber:hover:not(:disabled) { background: #fef3c7; }
+
     .btn-outline {
       background: #fff;
       color: var(--text-muted);
@@ -177,21 +231,28 @@
     }
     .btn-outline:hover:not(:disabled) { background: var(--bg-subtle); color: var(--text-main); }
 
-    .btn-sm { padding: 4px 9px; font-size: 11.5px; border-radius: 7px; }
+    .btn-dark-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border-color: #475569;
+    }
+    .btn-dark-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.16); color: #fff; }
+
+    .btn-sm { padding: 4px 8px; font-size: 11px; border-radius: 6px; }
 
     /* ==================== AIRY 2-COLUMN WORKSPACE ==================== */
     .workspace {
       flex: 1;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
-      padding: 14px;
+      gap: 12px;
+      padding: 12px;
       min-height: 0;
     }
 
     @media (min-width: 1024px) {
       .workspace {
-        grid-template-columns: minmax(0, 45%) minmax(0, 55%);
+        grid-template-columns: minmax(0, 46%) minmax(0, 54%);
         overflow: hidden;
       }
     }
@@ -199,7 +260,7 @@
     .col {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       min-height: 0;
     }
 
@@ -215,9 +276,9 @@
 
     /* ==================== LEFT COLUMN: MISSION CARD + CODE EDITOR ==================== */
     .mission-card {
-      padding: 14px 16px;
+      padding: 12px 14px;
       flex-shrink: 0;
-      gap: 10px;
+      gap: 8px;
     }
 
     .mission-top {
@@ -228,7 +289,7 @@
     }
 
     .mission-title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       color: var(--text-main);
       letter-spacing: -0.01em;
@@ -249,31 +310,31 @@
     .pill-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid #fecdd3; }
 
     .mrlam-quote {
-      font-size: 12.5px;
+      font-size: 12px;
       line-height: 1.45;
       color: var(--text-muted);
       background: #f8fafc;
       border-left: 3px solid var(--primary);
-      padding: 7px 10px;
+      padding: 6px 10px;
       border-radius: 0 8px 8px 0;
     }
 
     .specs-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
     }
 
     .spec-chip {
-      font-size: 11.5px;
+      font-size: 11px;
       background: #f8fafc;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 4px 8px;
+      border-radius: 7px;
+      padding: 3px 8px;
       color: var(--text-muted);
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     .spec-chip strong {
@@ -282,14 +343,14 @@
     }
 
     .feedback-strip {
-      border-radius: 10px;
-      padding: 9px 12px;
+      border-radius: 9px;
+      padding: 8px 11px;
       font-size: 12px;
-      line-height: 1.45;
+      line-height: 1.4;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       background: var(--bg-subtle);
       border: 1px solid var(--border);
       color: var(--text-muted);
@@ -314,18 +375,24 @@
       align-items: center;
     }
 
+    .feedback-strip.state-info {
+      background: var(--primary-soft);
+      border-color: #c7d2fe;
+      color: #3730a3;
+    }
+
     .feedback-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
       flex: 1;
     }
 
     /* Code Editor */
     .editor-card {
       flex: 1;
-      min-height: 280px;
+      min-height: 270px;
       background: var(--editor-bg);
       border-color: #334155;
     }
@@ -333,13 +400,15 @@
     .editor-bar {
       background: #1e293b;
       border-bottom: 1px solid #334155;
-      padding: 7px 12px;
+      padding: 6px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11.5px;
+      gap: 8px;
+      font-size: 11px;
       color: #94a3b8;
       flex-shrink: 0;
+      flex-wrap: wrap;
     }
 
     .editor-filename {
@@ -356,13 +425,13 @@
     }
 
     .gutter {
-      width: 44px;
+      width: 42px;
       background: var(--editor-gutter);
       color: #64748b;
       font-family: var(--font-mono);
       font-size: 13px;
-      line-height: 22px;
-      padding: 12px 0;
+      line-height: 21px;
+      padding: 10px 0;
       text-align: right;
       user-select: none;
       overflow: hidden;
@@ -371,8 +440,8 @@
     }
 
     .gutter-line {
-      padding: 0 10px 0 4px;
-      height: 22px;
+      padding: 0 9px 0 4px;
+      height: 21px;
     }
     .gutter-line.err-line {
       background: rgba(244, 63, 94, 0.28);
@@ -390,8 +459,8 @@
       color: var(--editor-text);
       font-family: var(--font-mono);
       font-size: 13px;
-      line-height: 22px;
-      padding: 12px;
+      line-height: 21px;
+      padding: 10px 12px;
       border: none;
       outline: none;
       resize: none;
@@ -415,7 +484,7 @@
       display: inline-flex;
       background: #e2e8f0;
       padding: 3px;
-      border-radius: 10px;
+      border-radius: 9px;
       gap: 2px;
     }
 
@@ -424,9 +493,9 @@
       background: transparent;
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 7px;
       cursor: pointer;
       transition: all 0.14s ease;
@@ -441,12 +510,12 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       min-height: 0;
     }
 
     .panel-header {
-      padding: 7px 12px;
+      padding: 6px 12px;
       background: var(--bg-subtle);
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -467,7 +536,7 @@
 
     .target-panel {
       flex: 1;
-      min-height: 200px;
+      min-height: 195px;
     }
 
     .target-img-wrap {
@@ -476,7 +545,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 10px;
+      padding: 8px;
       overflow: auto;
     }
 
@@ -484,7 +553,7 @@
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
-      border-radius: 10px;
+      border-radius: 9px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
       cursor: zoom-in;
       user-select: none;
@@ -493,13 +562,13 @@
 
     .live-panel {
       flex: 1;
-      min-height: 200px;
+      min-height: 195px;
     }
 
     .browser-tab-strip {
       background: #e2e8f0;
       border-bottom: 1px solid var(--border-strong);
-      padding: 6px 10px;
+      padding: 5px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -511,8 +580,8 @@
       background: #fff;
       border: 1px solid #cbd5e1;
       border-radius: 7px;
-      padding: 3px 10px;
-      font-size: 11.5px;
+      padding: 2px 10px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--text-main);
       max-width: 220px;
@@ -543,8 +612,8 @@
       right: 10px;
       background: rgba(15, 23, 42, 0.92);
       color: #f8fafc;
-      padding: 8px 12px;
-      border-radius: 10px;
+      padding: 7px 12px;
+      border-radius: 9px;
       font-size: 11.5px;
       display: none;
       align-items: center;
@@ -613,20 +682,19 @@
   <header class="topbar">
     <div class="brand">
       <div id="mrLamMini" class="mr-lam-mini" aria-label="Mr. Lam Avatar"></div>
-      <div class="brand-title">Mr. Lam's STCC Webpage Quiz</div>
+      <span class="brand-badge">S2 IT</span>
+      <div class="brand-title">Mr. Lam's STCC Webpage</div>
     </div>
 
-    <div class="progress-center">
-      <button id="prevBtn" type="button" class="btn btn-outline btn-sm" disabled>← Previous</button>
-      <span id="progressText" class="progress-text">Task 1 / 14</span>
-      <div class="progress-track">
-        <div id="progressFill" class="progress-fill"></div>
-      </div>
+    <div class="switcher-center">
+      <select id="taskSelect" class="task-select" aria-label="Select Task"></select>
+      <div id="pillStrip" class="pill-strip" aria-label="Task Completion Progress"></div>
     </div>
 
     <div class="header-actions">
       <button id="runBtn" type="button" class="btn btn-primary" title="Shortcut: Ctrl+Enter">▶ Run &amp; Check</button>
-      <button id="openResetBtn" type="button" class="btn btn-outline">Reset</button>
+      <button id="skipBtn" type="button" class="btn btn-amber" title="Skip to next task and load this task's template if unfinished">⏭ Skip Task</button>
+      <button id="openResetBtn" type="button" class="btn btn-outline">↺ Reset</button>
     </div>
   </header>
 
@@ -637,8 +705,8 @@
     <section class="col">
       <div class="card mission-card">
         <div class="mission-top">
-          <h1 id="missionTitle" class="mission-title">Task 1: Title &amp; Paragraph</h1>
-          <span id="missionStatus" class="pill pill-slate">In Progress</span>
+          <h1 id="missionTitle" class="mission-title">Task 1: Page Title &amp; Paragraph</h1>
+          <span id="missionStatus" class="pill pill-slate">☐ Unfinished</span>
         </div>
 
         <div id="mrLamQuote" class="mrlam-quote"></div>
@@ -656,7 +724,10 @@
       <div class="card editor-card">
         <div class="editor-bar">
           <span class="editor-filename">mr_lam_stcc_page.html</span>
-          <span>Tab = 2 spaces • Ctrl+Enter = Run &amp; Check</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button id="restorePrevBtn" type="button" class="btn btn-dark-ghost btn-sm" style="display:none;">↩ Load Task 1 Template</button>
+            <span>Tab = 2 spaces • Ctrl+Enter = Check</span>
+          </div>
         </div>
         <div class="editor-body">
           <div id="gutter" class="gutter" aria-hidden="true"></div>
@@ -680,14 +751,17 @@
           <button type="button" class="seg-btn" data-view="target">Target Picture Only</button>
           <button type="button" class="seg-btn" data-view="live">Your Result Only</button>
         </div>
-        <button id="zoomBtn" type="button" class="btn btn-outline btn-sm">🔍 Zoom Target</button>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span id="scoreText" style="font-size:11.5px; font-weight:700; color:var(--text-muted);">Completed: 0 / 14</span>
+          <button id="zoomBtn" type="button" class="btn btn-outline btn-sm">🔍 Zoom Target</button>
+        </div>
       </div>
 
       <div class="right-panels">
         <!-- TOP HALF: TARGET TEMPLATE PICTURE (CANVAS -> IMG) -->
         <div id="targetPanel" class="card target-panel">
           <div class="panel-header">
-            <span class="panel-label">🖼️ Target Template (Match This Picture Exactly)</span>
+            <span class="panel-label">🖼️ Target Template (Match This Picture)</span>
             <span style="font-size:11px; color:var(--text-soft);">Click picture to zoom</span>
           </div>
           <div class="target-img-wrap">
@@ -738,7 +812,7 @@
     <div class="modal">
       <h3 id="resetTitle" style="font-size:16px; font-weight:800; color:var(--rose);">Reset All Progress?</h3>
       <p style="font-size:12.5px; color:var(--text-muted); margin-top:6px; line-height:1.5;">
-        This will clear your webpage back to the empty HTML skeleton and restart at Task 1.
+        This will clear all checkmarks (✓), restore the empty HTML skeleton, and restart at Task 1.
       </p>
       <div class="modal-actions">
         <button id="cancelResetBtn" type="button" class="btn btn-outline">Cancel</button>
@@ -751,10 +825,10 @@
   <div id="victoryModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="victoryTitle">
     <div class="modal" style="text-align:center;">
       <div id="victoryAvatar" style="width:92px; height:92px; margin:0 auto 10px; border-radius:22px; background:var(--amber-soft); border:3px solid #fcd34d; display:flex; align-items:center; justify-content:center;"></div>
-      <span class="pill" style="background:var(--amber-soft); color:#b45309; border:1px solid #fde68a; margin-bottom:8px;">🏆 14 / 14 Tasks Completed</span>
+      <span class="pill" style="background:var(--amber-soft); color:#b45309; border:1px solid #fde68a; margin-bottom:8px;">🏆 14 / 14 Tasks Checked (✓)</span>
       <h3 id="victoryTitle" style="font-size:19px; font-weight:800;">STCC Study Guide Mastered!</h3>
       <p style="font-size:12.5px; color:var(--text-muted); margin-top:8px; line-height:1.5;">
-        Mr. Lam puts on his sunglasses! You matched every single HTML &amp; CSS template across all 14 tasks with zero syntax errors.
+        Mr. Lam puts on his sunglasses! Every single task from Lesson 1 to Lesson 3 has been checked off with zero syntax errors.
       </p>
       <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:16px;">
         <button id="downloadHtmlBtn" type="button" class="btn btn-primary">⬇ Download HTML</button>
@@ -768,20 +842,392 @@
     (function () {
       'use strict';
 
-      // -------------------- 1. CONSTANTS & STORAGE --------------------
-      const INITIAL_SKELETON = `<html>
+      // -------------------- 1. CUMULATIVE TEMPLATES [0..14] --------------------
+      // CUMULATIVE_TEMPLATES[k] = exact completed code after finishing Task k.
+      // When a student skips to Task N (N > 1) and Task N-1 is unfinished,
+      // CUMULATIVE_TEMPLATES[N - 1] is automatically loaded into the editor!
+      const CUMULATIVE_TEMPLATES = [
+        // [0] Initial Empty Skeleton (before Task 1)
+        `<html>
 <head>
 
 </head>
 <body>
 
 </body>
-</html>`;
+</html>`,
 
-      const KEY_CODE = 'stcc_quiz_guide_code_v2';
-      const KEY_MAX_UNLOCKED = 'stcc_quiz_guide_max_v2';
-      const KEY_ACTIVE = 'stcc_quiz_guide_active_v2';
-      const KEY_PASSED = 'stcc_quiz_guide_passed_v2';
+        // [1] Completed Task 1: <title>STCC</title> and <p>Saint Too Canaan College</p>
+        `<html>
+<head>
+  <title>STCC</title>
+</head>
+<body>
+  <p>Saint Too Canaan College</p>
+</body>
+</html>`,
+
+        // [2] Completed Task 2: <hr> and S2 <br> 2Lv 2Hp 2Ft 2Hn 2Pr
+        `<html>
+<head>
+  <title>STCC</title>
+</head>
+<body>
+  <p>Saint Too Canaan College</p>
+  <hr>
+  S2
+  <br>
+  2Lv 2Hp 2Ft 2Hn 2Pr
+</body>
+</html>`,
+
+        // [3] Completed Task 3: <b>, <i>, <u>
+        `<html>
+<head>
+  <title>STCC</title>
+</head>
+<body>
+  <p><b>Saint Too Canaan College</b></p>
+  <hr>
+  <i>S2</i>
+  <br>
+  <u>2Lv 2Hp 2Ft 2Hn 2Pr</u>
+</body>
+</html>`,
+
+        // [4] Completed Task 4: <h1>STCC</h1> at top & <h6>S2 Information Technology</h6> below
+        `<html>
+<head>
+  <title>STCC</title>
+</head>
+<body>
+  <h1>STCC</h1>
+  <h6>S2 Information Technology</h6>
+  <p><b>Saint Too Canaan College</b></p>
+  <hr>
+  <i>S2</i>
+  <br>
+  <u>2Lv 2Hp 2Ft 2Hn 2Pr</u>
+</body>
+</html>`,
+
+        // [5] Completed Task 5: <img src="stcc.jpg" width="150" height="170">
+        `<html>
+<head>
+  <title>STCC</title>
+</head>
+<body>
+  <h1>STCC</h1>
+  <h6>S2 Information Technology</h6>
+  <p><b>Saint Too Canaan College</b></p>
+  <hr>
+  <i>S2</i>
+  <br>
+  <u>2Lv 2Hp 2Ft 2Hn 2Pr</u>
+  <br>
+  <img src="stcc.jpg" width="150" height="170">
+</body>
+</html>`,
+
+        // [6] Completed Task 6: <audio controls src="stcc.mp3"></audio>
+        `<html>
+<head>
+  <title>STCC</title>
+</head>
+<body>
+  <h1>STCC</h1>
+  <h6>S2 Information Technology</h6>
+  <p><b>Saint Too Canaan College</b></p>
+  <hr>
+  <i>S2</i>
+  <br>
+  <u>2Lv 2Hp 2Ft 2Hn 2Pr</u>
+  <br>
+  <img src="stcc.jpg" width="150" height="170">
+  <audio controls src="stcc.mp3"></audio>
+</body>
+</html>`,
+
+        // [7] Completed Task 7: <video controls src="stcc.mp4" width="320" muted></video>
+        `<html>
+<head>
+  <title>STCC</title>
+</head>
+<body>
+  <h1>STCC</h1>
+  <h6>S2 Information Technology</h6>
+  <p><b>Saint Too Canaan College</b></p>
+  <hr>
+  <i>S2</i>
+  <br>
+  <u>2Lv 2Hp 2Ft 2Hn 2Pr</u>
+  <br>
+  <img src="stcc.jpg" width="150" height="170">
+  <audio controls src="stcc.mp3"></audio>
+  <video controls src="stcc.mp4" width="320" muted></video>
+</body>
+</html>`,
+
+        // [8] Completed Task 8: <br> and <a href="http://www.stcc.edu.hk">Click Here</a>
+        `<html>
+<head>
+  <title>STCC</title>
+</head>
+<body>
+  <h1>STCC</h1>
+  <h6>S2 Information Technology</h6>
+  <p><b>Saint Too Canaan College</b></p>
+  <hr>
+  <i>S2</i>
+  <br>
+  <u>2Lv 2Hp 2Ft 2Hn 2Pr</u>
+  <br>
+  <img src="stcc.jpg" width="150" height="170">
+  <audio controls src="stcc.mp3"></audio>
+  <video controls src="stcc.mp4" width="320" muted></video>
+  <br>
+  <a href="http://www.stcc.edu.hk">Click Here</a>
+</body>
+</html>`,
+
+        // [9] Completed Task 9: <style> in <head> with body { background-color: lightblue; }
+        `<html>
+<head>
+  <title>STCC</title>
+  <style>
+    body {
+      background-color: lightblue;
+    }
+  </style>
+</head>
+<body>
+  <h1>STCC</h1>
+  <h6>S2 Information Technology</h6>
+  <p><b>Saint Too Canaan College</b></p>
+  <hr>
+  <i>S2</i>
+  <br>
+  <u>2Lv 2Hp 2Ft 2Hn 2Pr</u>
+  <br>
+  <img src="stcc.jpg" width="150" height="170">
+  <audio controls src="stcc.mp3"></audio>
+  <video controls src="stcc.mp4" width="320" muted></video>
+  <br>
+  <a href="http://www.stcc.edu.hk">Click Here</a>
+</body>
+</html>`,
+
+        // [10] Completed Task 10: CSS text-align: center on h1 and h6
+        `<html>
+<head>
+  <title>STCC</title>
+  <style>
+    body {
+      background-color: lightblue;
+    }
+    h1 {
+      text-align: center;
+    }
+    h6 {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>STCC</h1>
+  <h6>S2 Information Technology</h6>
+  <p><b>Saint Too Canaan College</b></p>
+  <hr>
+  <i>S2</i>
+  <br>
+  <u>2Lv 2Hp 2Ft 2Hn 2Pr</u>
+  <br>
+  <img src="stcc.jpg" width="150" height="170">
+  <audio controls src="stcc.mp3"></audio>
+  <video controls src="stcc.mp4" width="320" muted></video>
+  <br>
+  <a href="http://www.stcc.edu.hk">Click Here</a>
+</body>
+</html>`,
+
+        // [11] Completed Task 11: CSS color: white on h1 and color: navy on p
+        `<html>
+<head>
+  <title>STCC</title>
+  <style>
+    body {
+      background-color: lightblue;
+    }
+    h1 {
+      text-align: center;
+      color: white;
+    }
+    h6 {
+      text-align: center;
+    }
+    p {
+      color: navy;
+    }
+  </style>
+</head>
+<body>
+  <h1>STCC</h1>
+  <h6>S2 Information Technology</h6>
+  <p><b>Saint Too Canaan College</b></p>
+  <hr>
+  <i>S2</i>
+  <br>
+  <u>2Lv 2Hp 2Ft 2Hn 2Pr</u>
+  <br>
+  <img src="stcc.jpg" width="150" height="170">
+  <audio controls src="stcc.mp3"></audio>
+  <video controls src="stcc.mp4" width="320" muted></video>
+  <br>
+  <a href="http://www.stcc.edu.hk">Click Here</a>
+</body>
+</html>`,
+
+        // [12] Completed Task 12: CSS font-size: 28px on h6 and font-size: 32px on a
+        `<html>
+<head>
+  <title>STCC</title>
+  <style>
+    body {
+      background-color: lightblue;
+    }
+    h1 {
+      text-align: center;
+      color: white;
+    }
+    h6 {
+      text-align: center;
+      font-size: 28px;
+    }
+    p {
+      color: navy;
+    }
+    a {
+      font-size: 32px;
+    }
+  </style>
+</head>
+<body>
+  <h1>STCC</h1>
+  <h6>S2 Information Technology</h6>
+  <p><b>Saint Too Canaan College</b></p>
+  <hr>
+  <i>S2</i>
+  <br>
+  <u>2Lv 2Hp 2Ft 2Hn 2Pr</u>
+  <br>
+  <img src="stcc.jpg" width="150" height="170">
+  <audio controls src="stcc.mp3"></audio>
+  <video controls src="stcc.mp4" width="320" muted></video>
+  <br>
+  <a href="http://www.stcc.edu.hk">Click Here</a>
+</body>
+</html>`,
+
+        // [13] Completed Task 13: CSS text-decoration: none on a and underline on a:hover
+        `<html>
+<head>
+  <title>STCC</title>
+  <style>
+    body {
+      background-color: lightblue;
+    }
+    h1 {
+      text-align: center;
+      color: white;
+    }
+    h6 {
+      text-align: center;
+      font-size: 28px;
+    }
+    p {
+      color: navy;
+    }
+    a {
+      font-size: 32px;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h1>STCC</h1>
+  <h6>S2 Information Technology</h6>
+  <p><b>Saint Too Canaan College</b></p>
+  <hr>
+  <i>S2</i>
+  <br>
+  <u>2Lv 2Hp 2Ft 2Hn 2Pr</u>
+  <br>
+  <img src="stcc.jpg" width="150" height="170">
+  <audio controls src="stcc.mp3"></audio>
+  <video controls src="stcc.mp4" width="320" muted></video>
+  <br>
+  <a href="http://www.stcc.edu.hk">Click Here</a>
+</body>
+</html>`,
+
+        // [14] Completed Task 14: CSS opacity: 0.5 on img and opacity: 1 on img:hover
+        `<html>
+<head>
+  <title>STCC</title>
+  <style>
+    body {
+      background-color: lightblue;
+    }
+    h1 {
+      text-align: center;
+      color: white;
+    }
+    h6 {
+      text-align: center;
+      font-size: 28px;
+    }
+    p {
+      color: navy;
+    }
+    a {
+      font-size: 32px;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    img {
+      opacity: 0.5;
+    }
+    img:hover {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <h1>STCC</h1>
+  <h6>S2 Information Technology</h6>
+  <p><b>Saint Too Canaan College</b></p>
+  <hr>
+  <i>S2</i>
+  <br>
+  <u>2Lv 2Hp 2Ft 2Hn 2Pr</u>
+  <br>
+  <img src="stcc.jpg" width="150" height="170">
+  <audio controls src="stcc.mp3"></audio>
+  <video controls src="stcc.mp4" width="320" muted></video>
+  <br>
+  <a href="http://www.stcc.edu.hk">Click Here</a>
+</body>
+</html>`
+      ];
+
+      const KEY_CODE = 'stcc_study_guide_code_v3';
+      const KEY_ACTIVE = 'stcc_study_guide_active_v3';
+      const KEY_PASSED = 'stcc_study_guide_passed_v3';
 
       const VOID_TAGS = new Set([
         'br', 'hr', 'img', 'source', 'input', 'meta', 'link',
@@ -868,53 +1314,55 @@
         return (el.getAttribute('data-orig-src') || el.getAttribute('src') || '').trim().toLowerCase();
       }
 
-      // -------------------- 4. EXACT 14 SEQUENTIAL QUIZ TASKS --------------------
+      // -------------------- 4. EXACT 14 TASKS (ALIGNED WITH CUMULATIVE_TEMPLATES) --------------------
       const TASKS = [
         {
           id: 1,
+          shortName: 'Title & Paragraph',
           title: 'Task 1: Page Title & Paragraph',
-          quote: 'Mr. Lam: "My Open Day webpage is blank! Set the page title to STCC and add a paragraph welcoming students."',
+          quote: 'Mr. Lam: "Let\'s start! Set the page title inside <head> to STCC and add a paragraph <p> with our school name."',
           specs: [
             { k: 'Page Title', v: 'STCC' },
-            { k: 'Paragraph', v: "Welcome to Mr. Lam's IT Class" },
+            { k: 'Paragraph', v: 'Saint Too Canaan College' },
           ],
           check: (doc) => {
             const errs = [];
             const titleEl = doc.head ? doc.head.querySelector('title') : null;
             if (!titleEl || normText(titleEl.textContent) !== 'STCC') {
-              errs.push('Page title must be exactly "STCC".');
+              errs.push('Set <title> inside <head> to exact text "STCC".');
             }
             const pEls = doc.body ? Array.from(doc.body.querySelectorAll('p')) : [];
-            if (!pEls.some((p) => normText(p.textContent) === "Welcome to Mr. Lam's IT Class")) {
-              errs.push('Add a paragraph with exact text: "Welcome to Mr. Lam\'s IT Class".');
+            if (!pEls.some((p) => normText(p.textContent) === 'Saint Too Canaan College')) {
+              errs.push('Add a <p> paragraph with exact text "Saint Too Canaan College".');
             }
             return errs;
           },
         },
         {
           id: 2,
-          title: 'Task 2: Line Break & Horizontal Rule',
-          quote: 'Mr. Lam: "Add our school name, a horizontal divider line, and our S2 classes on two lines!"',
+          shortName: 'Line Break & Rule',
+          title: 'Task 2: Horizontal Rule & Line Break',
+          quote: 'Mr. Lam: "Add a horizontal divider line (<hr>), then write S2 followed by a line break (<br>) and our S2 classes!"',
           specs: [
-            { k: 'Line 1', v: 'Saint Too Canaan College' },
             { k: 'Divider', v: 'Horizontal rule' },
-            { k: 'Line 2 & 3', v: 'S2 (line break) 2Lv 2Hp 2Ft 2Hn 2Pr' },
+            { k: 'Line 1', v: 'S2' },
+            { k: 'Break + Line 2', v: 'Line break + 2Lv 2Hp 2Ft 2Hn 2Pr' },
           ],
           check: (doc) => {
             const errs = [];
             const bodyText = doc.body ? normText(doc.body.textContent) : '';
-            if (!bodyText.includes('Saint Too Canaan College')) errs.push('Missing text: "Saint Too Canaan College".');
-            if (!doc.body || !doc.body.querySelector('hr')) errs.push('Missing horizontal rule divider.');
+            if (!doc.body || !doc.body.querySelector('hr')) errs.push('Add a horizontal rule divider.');
             if (!bodyText.includes('S2')) errs.push('Missing text: "S2".');
-            if (!doc.body || !doc.body.querySelector('br')) errs.push('Missing line break.');
+            if (!doc.body || !doc.body.querySelector('br')) errs.push('Add a line break.');
             if (!bodyText.includes('2Lv 2Hp 2Ft 2Hn 2Pr')) errs.push('Missing text: "2Lv 2Hp 2Ft 2Hn 2Pr".');
             return errs;
           },
         },
         {
           id: 3,
+          shortName: 'Bold, Italic & Underline',
           title: 'Task 3: Bold, Italic & Underline',
-          quote: 'Mr. Lam: "Make the text stand out like Lesson 1: bold the school name, italicize S2, and underline the class list!"',
+          quote: 'Mr. Lam: "Format the text from Lesson 1: bold Saint Too Canaan College, italicize S2, and underline the class list!"',
           specs: [
             { k: 'Bold', v: 'Saint Too Canaan College' },
             { k: 'Italic', v: 'S2' },
@@ -933,29 +1381,31 @@
         },
         {
           id: 4,
+          shortName: 'Headings h1 & h6',
           title: 'Task 4: Headings (Largest & Smallest)',
-          quote: 'Mr. Lam: "Add a largest heading at the top of the page and a smallest heading right below it!"',
+          quote: 'Mr. Lam: "Add the largest heading (STCC) at the top of <body> and the smallest heading (S2 Information Technology) right below it!"',
           specs: [
             { k: 'Largest Heading', v: 'STCC' },
-            { k: 'Smallest Heading', v: "Mr. Lam's Webpage" },
+            { k: 'Smallest Heading', v: 'S2 Information Technology' },
           ],
           check: (doc) => {
             const errs = [];
             const hasH1 = doc.body && Array.from(doc.body.querySelectorAll('h1')).some((e) => normText(e.textContent) === 'STCC');
-            const hasH6 = doc.body && Array.from(doc.body.querySelectorAll('h6')).some((e) => normText(e.textContent) === "Mr. Lam's Webpage");
+            const hasH6 = doc.body && Array.from(doc.body.querySelectorAll('h6')).some((e) => normText(e.textContent) === 'S2 Information Technology');
             if (!hasH1) errs.push('Add a largest heading with exact text "STCC".');
-            if (!hasH6) errs.push('Add a smallest heading with exact text "Mr. Lam\'s Webpage".');
+            if (!hasH6) errs.push('Add a smallest heading with exact text "S2 Information Technology".');
             return errs;
           },
         },
         {
           id: 5,
+          shortName: 'STCC Badge Image',
           title: 'Task 5: Add STCC Badge Image',
-          quote: 'Mr. Lam: "Insert our STCC school badge image with its exact resolution from Lesson 2!"',
+          quote: 'Mr. Lam: "Insert our STCC school badge image (stcc.jpg) with width 150 and height 170!"',
           specs: [
             { k: 'File', v: 'stcc.jpg' },
-            { k: 'Width', v: '304' },
-            { k: 'Height', v: '340' },
+            { k: 'Width', v: '150' },
+            { k: 'Height', v: '170' },
           ],
           check: (doc) => {
             const errs = [];
@@ -963,17 +1413,18 @@
             const match = imgs.find(
               (img) =>
                 getOrigSrc(img) === 'stcc.jpg' &&
-                (img.getAttribute('width') || '').trim() === '304' &&
-                (img.getAttribute('height') || '').trim() === '340'
+                (img.getAttribute('width') || '').trim() === '150' &&
+                (img.getAttribute('height') || '').trim() === '170'
             );
-            if (!match) errs.push('Add an image with file "stcc.jpg", width "304", and height "340".');
+            if (!match) errs.push('Add an image with file "stcc.jpg", width "150", and height "170".');
             return errs;
           },
         },
         {
           id: 6,
+          shortName: 'School Song Audio',
           title: 'Task 6: Add School Song Audio',
-          quote: 'Mr. Lam: "Time for music! Embed our school song audio with playback controls."',
+          quote: 'Mr. Lam: "Embed our school song audio file (stcc.mp3) with playback controls enabled!"',
           specs: [
             { k: 'File', v: 'stcc.mp3' },
             { k: 'Player', v: 'Controls enabled' },
@@ -992,30 +1443,32 @@
         },
         {
           id: 7,
+          shortName: 'Promo Video',
           title: 'Task 7: Add STCC Promo Video',
-          quote: 'Mr. Lam: "Show the STCC promo video with controls and width 340!"',
+          quote: 'Mr. Lam: "Show the STCC promo video (stcc.mp4) with controls, width 320, and muted enabled!"',
           specs: [
             { k: 'File', v: 'stcc.mp4' },
-            { k: 'Width', v: '340' },
-            { k: 'Player', v: 'Controls enabled' },
+            { k: 'Width', v: '320' },
+            { k: 'Attributes', v: 'Controls + Muted' },
           ],
           check: (doc) => {
             const errs = [];
             const videos = doc.body ? Array.from(doc.body.querySelectorAll('video')) : [];
             const match = videos.find((v) => {
-              if (!v.hasAttribute('controls')) return false;
-              if ((v.getAttribute('width') || '').trim() !== '340') return false;
+              if (!v.hasAttribute('controls') || !v.hasAttribute('muted')) return false;
+              if ((v.getAttribute('width') || '').trim() !== '320') return false;
               if (getOrigSrc(v) === 'stcc.mp4') return true;
               return Array.from(v.querySelectorAll('source')).some((s) => getOrigSrc(s) === 'stcc.mp4');
             });
-            if (!match) errs.push('Add a video player with controls, file "stcc.mp4", and width "340".');
+            if (!match) errs.push('Add a video player with controls, muted, file "stcc.mp4", and width "320".');
             return errs;
           },
         },
         {
           id: 8,
+          shortName: 'STCC Hyperlink',
           title: 'Task 8: Add STCC Hyperlink',
-          quote: 'Mr. Lam: "Add a clickable link to the official STCC website!"',
+          quote: 'Mr. Lam: "Add a line break and a clickable hyperlink pointing to http://www.stcc.edu.hk!"',
           specs: [
             { k: 'Link Text', v: 'Click Here' },
             { k: 'URL', v: 'http://www.stcc.edu.hk' },
@@ -1031,8 +1484,9 @@
         },
         {
           id: 9,
+          shortName: 'CSS Background Color',
           title: 'Task 9: CSS Background Color',
-          quote: 'Mr. Lam: "HTML done! Add CSS inside head to set the page background color to lightblue."',
+          quote: 'Mr. Lam: "Time for Lesson 3 CSS! Add <style> inside <head> and set the page body background color to lightblue."',
           specs: [
             { k: 'Target', v: 'Page body' },
             { k: 'Background Color', v: 'lightblue' },
@@ -1052,6 +1506,7 @@
         },
         {
           id: 10,
+          shortName: 'CSS Text Align',
           title: 'Task 10: CSS Text Alignment',
           quote: 'Mr. Lam: "Center-align BOTH the h1 heading and the h6 heading using CSS!"',
           specs: [
@@ -1069,40 +1524,43 @@
         },
         {
           id: 11,
+          shortName: 'CSS Text Color',
           title: 'Task 11: CSS Text Color',
-          quote: 'Mr. Lam: "Change h1 text color to white, and change the hyperlink (a) text color to mediumorchid!"',
+          quote: 'Mr. Lam: "Change h1 text color to white, and change the paragraph (p) text color to navy!"',
           specs: [
             { k: 'h1 Color', v: 'white' },
-            { k: 'Hyperlink Color', v: 'mediumorchid' },
+            { k: 'Paragraph Color', v: 'navy' },
           ],
           check: (doc, win) => {
             const errs = [];
             const h1 = doc.body ? doc.body.querySelector('h1') : null;
-            const a = doc.body ? doc.body.querySelector('a') : null;
+            const p = doc.body ? doc.body.querySelector('p') : null;
             if (!h1 || win.getComputedStyle(h1).color !== 'rgb(255, 255, 255)') errs.push('Set h1 text color to "white".');
-            if (!a || win.getComputedStyle(a).color !== 'rgb(186, 85, 211)') errs.push('Set hyperlink text color to "mediumorchid".');
+            if (!p || win.getComputedStyle(p).color !== 'rgb(0, 0, 128)') errs.push('Set paragraph (p) text color to "navy".');
             return errs;
           },
         },
         {
           id: 12,
+          shortName: 'CSS Font Size',
           title: 'Task 12: CSS Font Size',
-          quote: 'Mr. Lam: "Make them bigger! Set h6 font size to 30px and the hyperlink (a) font size to 50px."',
+          quote: 'Mr. Lam: "Make them bigger! Set h6 font size to 28px and the hyperlink (a) font size to 32px."',
           specs: [
-            { k: 'h6 Font Size', v: '30px' },
-            { k: 'Hyperlink Font Size', v: '50px' },
+            { k: 'h6 Font Size', v: '28px' },
+            { k: 'Hyperlink Font Size', v: '32px' },
           ],
           check: (doc, win) => {
             const errs = [];
             const h6 = doc.body ? doc.body.querySelector('h6') : null;
             const a = doc.body ? doc.body.querySelector('a') : null;
-            if (!h6 || win.getComputedStyle(h6).fontSize !== '30px') errs.push('Set h6 font size to "30px".');
-            if (!a || win.getComputedStyle(a).fontSize !== '50px') errs.push('Set hyperlink font size to "50px".');
+            if (!h6 || win.getComputedStyle(h6).fontSize !== '28px') errs.push('Set h6 font size to "28px".');
+            if (!a || win.getComputedStyle(a).fontSize !== '32px') errs.push('Set hyperlink font size to "32px".');
             return errs;
           },
         },
         {
           id: 13,
+          shortName: 'CSS Link Hover',
           title: 'Task 13: CSS Text Decoration & Hover',
           quote: 'Mr. Lam: "Remove the underline from the hyperlink, and bring the underline back when the mouse hovers over it!"',
           specs: [
@@ -1127,6 +1585,7 @@
         },
         {
           id: 14,
+          shortName: 'CSS Image Opacity',
           title: 'Task 14: CSS Opacity & Hover',
           quote: 'Mr. Lam: "Final challenge! Make the image 50% transparent (0.5), and fully opaque (1) on mouse hover!"',
           specs: [
@@ -1154,7 +1613,7 @@
       // -------------------- 5. DYNAMIC RETINA <CANVAS> TARGET PICTURE RENDERER --------------------
       function renderTargetPicture(taskId) {
         const W = 720;
-        const H = taskId >= 5 ? 600 : 390;
+        const H = taskId >= 5 ? 570 : 370;
         const dpr = 2;
         const canvas = document.createElement('canvas');
         canvas.width = W * dpr;
@@ -1170,7 +1629,6 @@
         ctx.fillStyle = '#cbd5e1';
         ctx.fillRect(0, 0, W, 38);
 
-        // Traffic lights
         const dots = ['#fb7185', '#fbbf24', '#34d399'];
         dots.forEach((c, i) => {
           ctx.beginPath();
@@ -1199,7 +1657,7 @@
         // Page Viewport Background
         const pageY = 68;
         const pageH = H - pageY;
-        ctx.fillStyle = taskId >= 9 ? '#add8e6' : '#ffffff'; // lightblue from Task 9+
+        ctx.fillStyle = taskId >= 9 ? '#add8e6' : '#ffffff';
         ctx.fillRect(0, pageY, W, pageH);
 
         ctx.save();
@@ -1210,7 +1668,7 @@
         let y = pageY + 28;
         const padX = 24;
 
-        // Task 4+: <h1>STCC</h1> and <h6>Mr. Lam's Webpage</h6>
+        // Task 4+: <h1>STCC</h1> and <h6>S2 Information Technology</h6>
         if (taskId >= 4) {
           const centered = taskId >= 10;
           ctx.textAlign = centered ? 'center' : 'left';
@@ -1222,26 +1680,21 @@
           y += 30;
 
           ctx.fillStyle = '#000000';
-          const h6Size = taskId >= 12 ? 26 : 11;
+          const h6Size = taskId >= 12 ? 25 : 11;
           ctx.font = `bold ${h6Size}px Georgia, "Times New Roman", serif`;
-          ctx.fillText("Mr. Lam's Webpage", xPos, y + (taskId >= 12 ? 8 : 0));
+          ctx.fillText('S2 Information Technology', xPos, y + (taskId >= 12 ? 8 : 0));
           y += taskId >= 12 ? 32 : 20;
         }
 
-        // Task 1+: <p>Welcome to Mr. Lam's IT Class</p>
+        // Task 1+: <p>Saint Too Canaan College</p>
         ctx.textAlign = 'left';
-        ctx.fillStyle = '#000000';
-        ctx.font = '16px Georgia, "Times New Roman", serif';
-        ctx.fillText("Welcome to Mr. Lam's IT Class", padX, y);
-        y += 28;
+        ctx.fillStyle = taskId >= 11 ? '#000080' : '#000000';
+        ctx.font = taskId >= 3 ? 'bold 16px Georgia, serif' : '16px Georgia, serif';
+        ctx.fillText('Saint Too Canaan College', padX, y);
+        y += 14;
 
-        // Task 2+: Saint Too Canaan College + <hr> + S2 + <br> + 2Lv 2Hp 2Ft 2Hn 2Pr
+        // Task 2+: <hr> + S2 + <br> + 2Lv 2Hp 2Ft 2Hn 2Pr
         if (taskId >= 2) {
-          ctx.font = taskId >= 3 ? 'bold 16px Georgia, serif' : '16px Georgia, serif';
-          ctx.fillText('Saint Too Canaan College', padX, y);
-          y += 12;
-
-          // <hr>
           ctx.strokeStyle = '#94a3b8';
           ctx.lineWidth = 1.5;
           ctx.beginPath();
@@ -1250,12 +1703,11 @@
           ctx.stroke();
           y += 22;
 
-          // S2
+          ctx.fillStyle = '#000000';
           ctx.font = taskId >= 3 ? 'italic 16px Georgia, serif' : '16px Georgia, serif';
           ctx.fillText('S2', padX, y);
           y += 22;
 
-          // 2Lv 2Hp 2Ft 2Hn 2Pr
           ctx.font = '16px Georgia, serif';
           const clsText = '2Lv 2Hp 2Ft 2Hn 2Pr';
           ctx.fillText(clsText, padX, y);
@@ -1268,75 +1720,71 @@
             ctx.lineTo(padX + tw, y + 3);
             ctx.stroke();
           }
-          y += 24;
+          y += 22;
         }
 
-        // Task 5+: STCC Badge Image (304x340 scaled nicely to fit)
+        // Task 5+: STCC Badge Image + Task 6 Audio + Task 7 Video
         if (taskId >= 5) {
-          const imgW = 112;
-          const imgH = 125;
+          const imgW = 104;
+          const imgH = 118;
           ctx.save();
           ctx.globalAlpha = taskId >= 14 ? 0.5 : 1.0;
           drawStccCrestOnCanvas(ctx, padX, y, imgW, imgH);
           ctx.restore();
 
-          // Task 7+: Video player next to image so everything fits crisply in one picture
+          if (taskId >= 6) {
+            const ax = padX + imgW + 14;
+            ctx.fillStyle = '#f1f5f9';
+            roundRect(ctx, ax, y + 40, 200, 34, 17, true, false);
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1;
+            roundRect(ctx, ax, y + 40, 200, 34, 17, false, true);
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 11px Arial, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText('▶  0:00 / 0:03  ━━━━  🔊', ax + 12, y + 61);
+          }
+
           if (taskId >= 7) {
-            const vx = padX + imgW + 20;
+            const vx = padX + imgW + 226;
             const vw = 210;
-            const vh = 125;
+            const vh = 118;
             ctx.fillStyle = '#0f172a';
             roundRect(ctx, vx, y, vw, vh, 8, true, false);
             ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 11px Arial, sans-serif';
+            ctx.font = 'bold 10.5px Arial, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('ECF SAINT TOO CANAAN COLLEGE', vx + vw / 2, y + 52);
+            ctx.fillText('ECF SAINT TOO CANAAN COLLEGE', vx + vw / 2, y + 48);
             ctx.fillStyle = '#5eead4';
             ctx.font = '10px Arial, sans-serif';
-            ctx.fillText('stcc.mp4 (width="340")', vx + vw / 2, y + 70);
-            // Video controls bar
+            ctx.fillText('stcc.mp4 (width="320")', vx + vw / 2, y + 66);
             ctx.fillStyle = 'rgba(0,0,0,0.65)';
-            ctx.fillRect(vx, y + vh - 24, vw, 24);
+            ctx.fillRect(vx, y + vh - 22, vw, 22);
             ctx.fillStyle = '#ffffff';
             ctx.textAlign = 'left';
-            ctx.font = '11px Arial, sans-serif';
-            ctx.fillText('▶  0:00 / 0:15   🔊  ⛶', vx + 10, y + vh - 8);
+            ctx.font = '10.5px Arial, sans-serif';
+            ctx.fillText('▶  0:00 / 0:15   🔇  ⛶', vx + 10, y + vh - 7);
           }
 
-          y += imgH + 18;
-        }
-
-        // Task 6+: Audio Player Bar
-        if (taskId >= 6) {
-          ctx.fillStyle = '#f1f5f9';
-          roundRect(ctx, padX, y, 250, 34, 17, true, false);
-          ctx.strokeStyle = '#cbd5e1';
-          ctx.lineWidth = 1;
-          roundRect(ctx, padX, y, 250, 34, 17, false, true);
-          ctx.fillStyle = '#0f172a';
-          ctx.font = 'bold 12px Arial, sans-serif';
-          ctx.textAlign = 'left';
-          ctx.fillText('▶   0:00 / 0:03  ━━━━━━  🔊', padX + 14, y + 21);
-          y += 50;
+          y += imgH + 26;
         }
 
         // Task 8+: Hyperlink "Click Here"
         if (taskId >= 8) {
-          const linkColor = taskId >= 11 ? '#ba55d3' : '#0000ee'; // mediumorchid from T11+
-          const linkSize = taskId >= 12 ? 38 : 16;
+          const linkColor = '#0000ee';
+          const linkSize = taskId >= 12 ? 32 : 16;
           ctx.fillStyle = linkColor;
           ctx.font = `${linkSize}px Georgia, "Times New Roman", serif`;
           ctx.textAlign = 'left';
           const linkText = 'Click Here';
-          ctx.fillText(linkText, padX, y + (taskId >= 12 ? 16 : 0));
-          // Underline shown unless Task 13+ (removed in normal state)
+          ctx.fillText(linkText, padX, y + (taskId >= 12 ? 12 : 0));
           if (taskId < 13) {
             const lw = ctx.measureText(linkText).width;
             ctx.strokeStyle = linkColor;
-            ctx.lineWidth = taskId >= 12 ? 2.5 : 1.2;
+            ctx.lineWidth = taskId >= 12 ? 2.2 : 1.2;
             ctx.beginPath();
-            ctx.moveTo(padX, y + (taskId >= 12 ? 20 : 3));
-            ctx.lineTo(padX + lw, y + (taskId >= 12 ? 20 : 3));
+            ctx.moveTo(padX, y + (taskId >= 12 ? 16 : 3));
+            ctx.lineTo(padX + lw, y + (taskId >= 12 ? 16 : 3));
             ctx.stroke();
           }
         }
@@ -1344,12 +1792,12 @@
         // Hover State Side Badge for Tasks 13 & 14
         if (taskId === 13 || taskId === 14) {
           const bx = W - 216;
-          const by = H - 118;
+          const by = H - 114;
           ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-          roundRect(ctx, bx, by, 198, 98, 12, true, false);
+          roundRect(ctx, bx, by, 198, 96, 12, true, false);
           ctx.strokeStyle = '#6366f1';
           ctx.lineWidth = 1.5;
-          roundRect(ctx, bx, by, 198, 98, 12, false, true);
+          roundRect(ctx, bx, by, 198, 96, 12, false, true);
 
           ctx.fillStyle = '#4f46e5';
           ctx.font = 'bold 11px Inter, Arial, sans-serif';
@@ -1357,27 +1805,27 @@
           ctx.fillText('🖱️ Mouse Hover State (:hover)', bx + 12, by + 20);
 
           if (taskId === 13) {
-            ctx.fillStyle = '#ba55d3';
+            ctx.fillStyle = '#0000ee';
             ctx.font = '24px Georgia, serif';
-            ctx.fillText('Click Here', bx + 16, by + 62);
+            ctx.fillText('Click Here', bx + 16, by + 60);
             const lw = ctx.measureText('Click Here').width;
-            ctx.strokeStyle = '#ba55d3';
+            ctx.strokeStyle = '#0000ee';
             ctx.lineWidth = 2;
             ctx.beginPath();
-            ctx.moveTo(bx + 16, by + 66);
-            ctx.lineTo(bx + 16 + lw, by + 66);
+            ctx.moveTo(bx + 16, by + 64);
+            ctx.lineTo(bx + 16 + lw, by + 64);
             ctx.stroke();
             ctx.fillStyle = '#475569';
             ctx.font = '10.5px Inter, Arial, sans-serif';
-            ctx.fillText('Underline appears on hover', bx + 12, by + 86);
+            ctx.fillText('Underline appears on hover', bx + 12, by + 84);
           } else {
-            drawStccCrestOnCanvas(ctx, bx + 14, by + 30, 50, 56);
+            drawStccCrestOnCanvas(ctx, bx + 14, by + 28, 48, 54);
             ctx.fillStyle = '#0f172a';
             ctx.font = 'bold 12px Inter, Arial, sans-serif';
-            ctx.fillText('Opacity: 1.0', bx + 76, by + 56);
+            ctx.fillText('Opacity: 1.0', bx + 74, by + 54);
             ctx.fillStyle = '#475569';
             ctx.font = '10.5px Inter, Arial, sans-serif';
-            ctx.fillText('100% solid on hover', bx + 76, by + 74);
+            ctx.fillText('100% solid on hover', bx + 74, by + 72);
           }
         }
 
@@ -1404,7 +1852,6 @@
         ctx.fillStyle = g;
         roundRect(ctx, x, y, w, h, 8, true, false);
 
-        // Shield
         ctx.fillStyle = '#dc2626';
         ctx.strokeStyle = '#facc15';
         ctx.lineWidth = 2.5;
@@ -1437,7 +1884,6 @@
           return l;
         }
 
-        // Brackets & quotes
         let inTag = false, tagStartLine = 1, quote = null, quoteLine = 1;
         for (let i = 0; i < code.length; i++) {
           const ch = code[i];
@@ -1468,7 +1914,6 @@
         if (quote) errors.push({ line: quoteLine, message: `Line ${quoteLine}: Unclosed quote (${quote}) in HTML tag.` });
         else if (inTag) errors.push({ line: tagStartLine, message: `Line ${tagStartLine}: Missing closing '>' for tag.` });
 
-        // Tag stack
         const noComments = code.replace(/<!--[\s\S]*?-->/g, (m) => m.replace(/[^\n]/g, ' '));
         const stack = [];
         const tagRegex = /<(\/?)\s*([!a-zA-Z][a-zA-Z0-9-]*)([^<>]*)>/g;
@@ -1521,7 +1966,6 @@
         if (!hasHead) errors.push({ line: 1, message: 'Line 1: Missing <head> tag.' });
         if (!hasBody) errors.push({ line: 1, message: 'Line 1: Missing <body> tag.' });
 
-        // CSS inside <style>
         const styleRegex = /<style[^>]*>([\s\S]*?)<\/style>/gi;
         let sm;
         while ((sm = styleRegex.exec(code)) !== null) {
@@ -1585,14 +2029,14 @@
       }
 
       function createStccSvgDataUrl() {
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="304" height="340" viewBox="0 0 304 340">
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="150" height="170" viewBox="0 0 150 170">
           <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0f766e"/></linearGradient></defs>
-          <rect width="304" height="340" rx="16" fill="url(#g)"/>
-          <path d="M152 34 L250 68 L236 184 C228 242 188 276 152 292 C116 276 76 242 68 184 L54 68 Z" fill="#dc2626" stroke="#facc15" stroke-width="6"/>
-          <path d="M72 200 L232 76 L242 122 L88 238 Z" fill="#1e3a8a"/>
-          <text x="152" y="168" font-family="Georgia,serif" font-size="34" font-weight="800" fill="#fef08a" text-anchor="middle">STCC</text>
-          <rect x="20" y="294" width="264" height="30" rx="8" fill="#ffffff" opacity="0.95"/>
-          <text x="152" y="313" font-family="Arial,sans-serif" font-size="11.5" font-weight="800" fill="#1e293b" text-anchor="middle">ECF SAINT TOO CANAAN COLLEGE</text>
+          <rect width="150" height="170" rx="10" fill="url(#g)"/>
+          <path d="M75 18 L124 35 L117 92 C113 121 93 138 75 146 C57 138 37 121 33 92 L26 35 Z" fill="#dc2626" stroke="#facc15" stroke-width="3.5"/>
+          <path d="M36 100 L114 38 L120 61 L44 119 Z" fill="#1e3a8a"/>
+          <text x="75" y="84" font-family="Georgia,serif" font-size="18" font-weight="800" fill="#fef08a" text-anchor="middle">STCC</text>
+          <rect x="10" y="147" width="130" height="16" rx="4" fill="#ffffff" opacity="0.95"/>
+          <text x="75" y="158" font-family="Arial,sans-serif" font-size="6.5" font-weight="800" fill="#1e293b" text-anchor="middle">SAINT TOO CANAAN COLLEGE</text>
         </svg>`;
         return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
       }
@@ -1623,21 +2067,21 @@
       function attachSynthVideo(videoEl, doc) {
         try {
           const c = doc.createElement('canvas');
-          c.width = 340; c.height = 192;
+          c.width = 320; c.height = 180;
           const ctx = c.getContext('2d');
           let t = 0;
           function tick() {
             t++;
-            const g = ctx.createLinearGradient(0, 0, 340, 192);
+            const g = ctx.createLinearGradient(0, 0, 320, 180);
             g.addColorStop(0, '#1e1b4b'); g.addColorStop(1, '#0f766e');
-            ctx.fillStyle = g; ctx.fillRect(0, 0, 340, 192);
+            ctx.fillStyle = g; ctx.fillRect(0, 0, 320, 180);
             ctx.beginPath();
-            ctx.arc(170 + Math.cos(t * 0.04) * 90, 80 + Math.sin(t * 0.04) * 28, 12, 0, Math.PI * 2);
+            ctx.arc(160 + Math.cos(t * 0.04) * 85, 75 + Math.sin(t * 0.04) * 26, 11, 0, Math.PI * 2);
             ctx.fillStyle = 'rgba(250, 204, 21, 0.55)'; ctx.fill();
-            ctx.fillStyle = '#fff'; ctx.font = 'bold 14px Arial,sans-serif'; ctx.textAlign = 'center';
-            ctx.fillText('ECF SAINT TOO CANAAN COLLEGE', 170, 92);
-            ctx.fillStyle = '#99f6e4'; ctx.font = '12px Arial,sans-serif';
-            ctx.fillText('STCC Promo Video (stcc.mp4)', 170, 114);
+            ctx.fillStyle = '#fff'; ctx.font = 'bold 13px Arial,sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('ECF SAINT TOO CANAAN COLLEGE', 160, 88);
+            ctx.fillStyle = '#99f6e4'; ctx.font = '11px Arial,sans-serif';
+            ctx.fillText('STCC Promo Video (stcc.mp4)', 160, 108);
             if (doc.defaultView) doc.defaultView.requestAnimationFrame(tick);
           }
           tick();
@@ -1687,18 +2131,18 @@
       }
 
       // -------------------- 8. STATE & DOM REFS --------------------
-      let maxUnlocked = Math.max(0, Math.min(TASKS.length - 1, parseInt(localStorage.getItem(KEY_MAX_UNLOCKED) || '0', 10) || 0));
-      let activeIdx = Math.max(0, Math.min(maxUnlocked, parseInt(localStorage.getItem(KEY_ACTIVE) || '0', 10) || 0));
+      let activeIdx = Math.max(0, Math.min(TASKS.length - 1, parseInt(localStorage.getItem(KEY_ACTIVE) || '0', 10) || 0));
       let passedSet = new Set(JSON.parse(localStorage.getItem(KEY_PASSED) || '[]'));
       let errorLines = new Set();
       let victoryShown = passedSet.size === TASKS.length;
 
       const mrLamMini = document.getElementById('mrLamMini');
-      const prevBtn = document.getElementById('prevBtn');
-      const progressText = document.getElementById('progressText');
-      const progressFill = document.getElementById('progressFill');
+      const taskSelect = document.getElementById('taskSelect');
+      const pillStrip = document.getElementById('pillStrip');
       const runBtn = document.getElementById('runBtn');
+      const skipBtn = document.getElementById('skipBtn');
       const openResetBtn = document.getElementById('openResetBtn');
+      const scoreText = document.getElementById('scoreText');
 
       const missionTitle = document.getElementById('missionTitle');
       const missionStatus = document.getElementById('missionStatus');
@@ -1707,6 +2151,7 @@
       const feedbackStrip = document.getElementById('feedbackStrip');
       const feedbackList = document.getElementById('feedbackList');
       const nextBtn = document.getElementById('nextBtn');
+      const restorePrevBtn = document.getElementById('restorePrevBtn');
 
       const codeEditor = document.getElementById('codeEditor');
       const gutter = document.getElementById('gutter');
@@ -1735,10 +2180,10 @@
       const downloadHtmlBtn = document.getElementById('downloadHtmlBtn');
       const closeVictoryBtn = document.getElementById('closeVictoryBtn');
 
-      // -------------------- 9. UI RENDERING --------------------
+      // -------------------- 9. UI RENDERING & TASK SWITCHER --------------------
       function setMood(mood) {
         mrLamMini.className = 'mr-lam-mini mood-' + mood;
-        mrLamMini.innerHTML = getMrLamSvg(mood, 34);
+        mrLamMini.innerHTML = getMrLamSvg(mood, 32);
       }
 
       function renderGutter() {
@@ -1754,23 +2199,58 @@
         gutter.innerHTML = html;
       }
 
+      function renderTaskSwitcher() {
+        // 1. Update <select> dropdown with ✓ or ☐
+        taskSelect.innerHTML = '';
+        TASKS.forEach((t, idx) => {
+          const opt = document.createElement('option');
+          const done = passedSet.has(t.id);
+          opt.value = String(idx);
+          opt.textContent = `${done ? '✓' : '☐'} Task ${t.id}: ${t.shortName}`;
+          if (idx === activeIdx) opt.selected = true;
+          taskSelect.appendChild(opt);
+        });
+
+        // 2. Update inline 1..14 clickable checkmark pills
+        pillStrip.innerHTML = '';
+        TASKS.forEach((t, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const done = passedSet.has(t.id);
+          btn.className = 'task-pill' + (done ? ' done' : '') + (idx === activeIdx ? ' active' : '');
+          btn.textContent = done ? `${t.id}✓` : `${t.id}`;
+          btn.title = `${done ? 'Completed' : 'Unfinished'} — Task ${t.id}: ${t.shortName}`;
+          btn.addEventListener('click', () => switchToTask(idx, true));
+          pillStrip.appendChild(btn);
+        });
+
+        scoreText.textContent = `Completed: ${passedSet.size} / ${TASKS.length}`;
+        skipBtn.disabled = activeIdx >= TASKS.length - 1;
+      }
+
       function renderTaskUI() {
         const t = TASKS[activeIdx];
         const isPassed = passedSet.has(t.id);
 
-        progressText.textContent = `Task ${t.id} / ${TASKS.length}`;
-        progressFill.style.width = `${Math.round((passedSet.size / TASKS.length) * 100)}%`;
-        prevBtn.disabled = activeIdx === 0;
+        renderTaskSwitcher();
 
         missionTitle.textContent = t.title;
         mrLamQuote.textContent = t.quote;
 
         if (isPassed) {
-          missionStatus.textContent = '✅ Passed';
+          missionStatus.textContent = '✓ Finished';
           missionStatus.className = 'pill pill-emerald';
         } else {
-          missionStatus.textContent = 'In Progress';
+          missionStatus.textContent = '☐ Unfinished';
           missionStatus.className = 'pill pill-slate';
+        }
+
+        // Manual helper button in editor header to restore Task N-1's template anytime
+        if (activeIdx > 0) {
+          restorePrevBtn.style.display = 'inline-flex';
+          restorePrevBtn.textContent = `↩ Load Task ${activeIdx} Template`;
+        } else {
+          restorePrevBtn.style.display = 'none';
         }
 
         specsWrap.innerHTML = '';
@@ -1798,7 +2278,62 @@
         nextBtn.style.display = showNext && activeIdx < TASKS.length - 1 ? 'inline-flex' : 'none';
       }
 
-      // -------------------- 10. RUN & STRICT EXACT-MATCH CHECKER --------------------
+      function refreshLivePreviewOnly(rawCode) {
+        const synErrors = validateSyntax(rawCode);
+        errorLines = new Set(synErrors.map((e) => e.line));
+        renderGutter();
+        if (synErrors.length === 0) {
+          liveStatusPill.textContent = 'Live';
+          liveStatusPill.className = 'pill pill-emerald';
+          previewFrame.srcdoc = rawCode;
+          previewFrame.onload = () => {
+            const doc = previewFrame.contentDocument;
+            if (!doc) return;
+            hydrateIframe(doc);
+            const titleEl = doc.querySelector('title');
+            liveTabTitle.textContent = titleEl && titleEl.textContent.trim() ? titleEl.textContent.trim() : 'Untitled';
+          };
+        }
+      }
+
+      // -------------------- 10. SKIP & TASK SWITCHING LOGIC --------------------
+      // Whenever switching/skipping to Task N (targetIdx = N - 1):
+      // If targetIdx > 0 and Task (N - 1) is NOT ticked in passedSet,
+      // automatically load CUMULATIVE_TEMPLATES[N - 1] (CUMULATIVE_TEMPLATES[targetIdx])
+      // into the code editor so the student has the complete previous template ready!
+      function switchToTask(targetIdx, isJumpOrSkip) {
+        if (targetIdx < 0 || targetIdx >= TASKS.length) return;
+        activeIdx = targetIdx;
+        localStorage.setItem(KEY_ACTIVE, String(activeIdx));
+
+        const targetTaskNum = activeIdx + 1;
+        const prevTaskNum = activeIdx; // N - 1
+        const prevTaskUnfinished = prevTaskNum >= 1 && !passedSet.has(prevTaskNum);
+
+        if (isJumpOrSkip && prevTaskUnfinished) {
+          const restoredTemplate = CUMULATIVE_TEMPLATES[prevTaskNum];
+          codeEditor.value = restoredTemplate;
+          localStorage.setItem(KEY_CODE, restoredTemplate);
+          errorLines = new Set();
+          renderGutter();
+          renderTaskUI();
+          setMood('ready');
+          refreshLivePreviewOnly(restoredTemplate);
+          setFeedback(
+            'info',
+            [
+              `⏭ Skipped to Task ${targetTaskNum}. Because Task ${prevTaskNum} wasn't finished yet, Mr. Lam loaded Task ${prevTaskNum}'s completed template into the editor so you can continue building Task ${targetTaskNum}!`
+            ],
+            false
+          );
+        } else {
+          renderTaskUI();
+          setMood('ready');
+          runAndCheck();
+        }
+      }
+
+      // -------------------- 11. RUN & STRICT EXACT-MATCH CHECKER --------------------
       function runAndCheck() {
         const rawCode = codeEditor.value;
         localStorage.setItem(KEY_CODE, rawCode);
@@ -1832,7 +2367,7 @@
           const titleEl = doc.querySelector('title');
           liveTabTitle.textContent = titleEl && titleEl.textContent.trim() ? titleEl.textContent.trim() : 'Untitled';
 
-          // Step 3: Check BOTH current task AND all previous tasks (continuous webpage)
+          // Step 3: Check current task + all previous tasks (continuous webpage)
           const mismatches = [];
           for (let i = 0; i <= activeIdx; i++) {
             const taskErrs = TASKS[i].check(doc, win, rawCode);
@@ -1845,14 +2380,10 @@
           if (mismatches.length === 0) {
             passedSet.add(currentTask.id);
             localStorage.setItem(KEY_PASSED, JSON.stringify(Array.from(passedSet)));
-            if (activeIdx + 1 > maxUnlocked && activeIdx + 1 < TASKS.length) {
-              maxUnlocked = activeIdx + 1;
-              localStorage.setItem(KEY_MAX_UNLOCKED, String(maxUnlocked));
-            }
 
             if (passedSet.size === TASKS.length) {
               setMood('victory');
-              setFeedback('passed', ['🎉 All 14 Tasks Passed! Your webpage matches Mr. Lam\'s template 100%!'], false);
+              setFeedback('passed', ['🎉 All 14 Tasks Checked (✓)! Your webpage matches Mr. Lam\'s template 100%!'], false);
               if (!victoryShown) {
                 victoryShown = true;
                 victoryAvatar.innerHTML = getMrLamSvg('victory', 80);
@@ -1860,7 +2391,7 @@
               }
             } else {
               setMood('passed');
-              setFeedback('passed', [`✅ Task ${currentTask.id} Passed! Exact match to the Target Template.`], true);
+              setFeedback('passed', [`✓ Task ${currentTask.id} Finished & Ticked! Click Next Task → to continue.`], true);
             }
             renderTaskUI();
           } else {
@@ -1870,7 +2401,7 @@
         };
       }
 
-      // -------------------- 11. EVENT LISTENERS --------------------
+      // -------------------- 12. EVENT LISTENERS --------------------
       codeEditor.addEventListener('input', () => {
         localStorage.setItem(KEY_CODE, codeEditor.value);
         renderGutter();
@@ -1896,23 +2427,42 @@
 
       runBtn.addEventListener('click', runAndCheck);
 
-      nextBtn.addEventListener('click', () => {
-        if (activeIdx < maxUnlocked) {
-          activeIdx++;
-          localStorage.setItem(KEY_ACTIVE, String(activeIdx));
-          renderTaskUI();
-          setMood('ready');
-          runAndCheck();
+      // Skip Task button: advances to next task and loads previous task template if unfinished
+      skipBtn.addEventListener('click', () => {
+        if (activeIdx < TASKS.length - 1) {
+          switchToTask(activeIdx + 1, true);
         }
       });
 
-      prevBtn.addEventListener('click', () => {
+      // Next Task button (after finishing current task): preserves student's continuous code
+      nextBtn.addEventListener('click', () => {
+        if (activeIdx < TASKS.length - 1) {
+          switchToTask(activeIdx + 1, false);
+        }
+      });
+
+      // Dropdown task selector
+      taskSelect.addEventListener('change', () => {
+        const targetIdx = parseInt(taskSelect.value, 10);
+        if (!isNaN(targetIdx)) {
+          switchToTask(targetIdx, true);
+        }
+      });
+
+      // Manual helper button in editor bar to restore Task N-1 template anytime
+      restorePrevBtn.addEventListener('click', () => {
         if (activeIdx > 0) {
-          activeIdx--;
-          localStorage.setItem(KEY_ACTIVE, String(activeIdx));
-          renderTaskUI();
-          setMood('ready');
-          runAndCheck();
+          const prevTemplate = CUMULATIVE_TEMPLATES[activeIdx];
+          codeEditor.value = prevTemplate;
+          localStorage.setItem(KEY_CODE, prevTemplate);
+          errorLines = new Set();
+          renderGutter();
+          refreshLivePreviewOnly(prevTemplate);
+          setFeedback(
+            'info',
+            [`↩ Restored Task ${activeIdx}'s completed template into the editor. You are ready to build Task ${activeIdx + 1}!`],
+            false
+          );
         }
       });
 
@@ -1937,12 +2487,11 @@
       openResetBtn.addEventListener('click', () => resetModal.classList.add('open'));
       cancelResetBtn.addEventListener('click', () => resetModal.classList.remove('open'));
       confirmResetBtn.addEventListener('click', () => {
-        maxUnlocked = 0; activeIdx = 0; passedSet = new Set(); errorLines = new Set(); victoryShown = false;
-        localStorage.setItem(KEY_MAX_UNLOCKED, '0');
+        activeIdx = 0; passedSet = new Set(); errorLines = new Set(); victoryShown = false;
         localStorage.setItem(KEY_ACTIVE, '0');
         localStorage.setItem(KEY_PASSED, '[]');
-        localStorage.setItem(KEY_CODE, INITIAL_SKELETON);
-        codeEditor.value = INITIAL_SKELETON;
+        localStorage.setItem(KEY_CODE, CUMULATIVE_TEMPLATES[0]);
+        codeEditor.value = CUMULATIVE_TEMPLATES[0];
         resetModal.classList.remove('open');
         renderGutter();
         renderTaskUI();
@@ -1962,8 +2511,8 @@
       closeVictoryBtn.addEventListener('click', () => victoryModal.classList.remove('open'));
       closeToastBtn.addEventListener('click', () => linkToast.classList.remove('show'));
 
-      // -------------------- 12. INITIALIZE --------------------
-      codeEditor.value = localStorage.getItem(KEY_CODE) || INITIAL_SKELETON;
+      // -------------------- 13. INITIALIZE --------------------
+      codeEditor.value = localStorage.getItem(KEY_CODE) || CUMULATIVE_TEMPLATES[0];
       setMood('ready');
       renderGutter();
       renderTaskUI();
